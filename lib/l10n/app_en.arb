@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "VaidyaVihar",
+  "welcomeHeadline": "Healthcare, made easier.",
+  "welcomeBody": "Book diagnostic services, manage appointments, and keep your care information together.",
+  "patientSignIn": "Patient sign in",
+  "continueAsGuest": "Continue as a guest",
+  "exploreSampleApp": "Explore the sample app",
+  "home": "Home",
+  "explore": "Explore",
+  "activity": "Bookings",
+  "records": "Reports",
+  "profile": "Account",
+  "demoNotice": "Demo experience · sample data only. No real booking, payment, phone verification, or medical record access occurs."
+}
