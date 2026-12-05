@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
+import '../core/config/app_environment.dart';
 import '../core/localization/locale_provider.dart';
 import '../core/theme/app_theme.dart';
 import '../l10n/app_localizations.dart';
@@ -29,6 +30,39 @@ class VaidyaViharApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.light,
       routerConfig: appRouter,
+      builder: (context, child) => AppEnvironment.demoMode
+          ? child ?? const SizedBox.shrink()
+          : const _LiveModeBlockedScreen(),
+    );
+  }
+}
+
+class _LiveModeBlockedScreen extends StatelessWidget {
+  const _LiveModeBlockedScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.lock_outline_rounded, size: 40),
+              const SizedBox(height: 16),
+              Text(
+                strings.liveModeDisabledTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(strings.liveModeDisabledBody, textAlign: TextAlign.center),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

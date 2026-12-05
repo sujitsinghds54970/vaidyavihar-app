@@ -6,6 +6,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/widgets/demo_banner.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../authentication/data/demo_access.dart';
+import '../../../core/config/app_environment.dart';
 
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
@@ -72,7 +73,7 @@ class WelcomePage extends ConsumerWidget {
                   subtitle: 'See released reports in one place.',
                 ),
                 const SizedBox(height: 24),
-                const DemoBanner(),
+                if (AppEnvironment.demoMode) const DemoBanner(),
                 const SizedBox(height: 22),
                 FilledButton(
                   onPressed: () => context.go('/patient-login'),
@@ -83,13 +84,16 @@ class WelcomePage extends ConsumerWidget {
                   onPressed: () => context.go('/guest-otp'),
                   child: Text(strings.continueAsGuest),
                 ),
-                TextButton(
-                  onPressed: () {
-                    ref.read(demoAccessProvider.notifier).enterPatientPreview();
-                    context.go('/home');
-                  },
-                  child: Text(strings.exploreSampleApp),
-                ),
+                if (AppEnvironment.demoMode)
+                  TextButton(
+                    onPressed: () {
+                      ref
+                          .read(demoAccessProvider.notifier)
+                          .enterPatientPreview();
+                      context.go('/home');
+                    },
+                    child: Text(strings.exploreSampleApp),
+                  ),
               ],
             ),
           ),

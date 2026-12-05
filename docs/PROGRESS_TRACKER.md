@@ -1,6 +1,32 @@
 # Progress Tracker
 
-## Current milestone: Phase D demo diagnostic booking
+## Current milestone: Phase E secure mobile API foundation
+
+### Implemented
+
+- [x] Added a fail-closed environment boundary: demo mode defaults on; non-demo app builds do not show mock data.
+- [x] Added typed authentication, patient profile, branch, and catalogue repository contracts and API adapters. Endpoints remain proposed and are not enabled in the app.
+- [x] Added secure access/refresh-token storage, serialized refresh coordination, local token clearing on logout/failure, and one safe profile-GET retry after refresh.
+- [x] Added HTTPS validation, localhost-only development HTTP, safe GET/HEAD retries, bounded timeouts, typed API failures, and strict JSON parsing.
+- [x] Replaced simulated OTP success with an explicitly unverified guest-demo entry; added gated patient sign-in and OTP request/verification UI for a future approved API.
+- [x] Added deterministic mock-Dio tests for configuration isolation, retry behavior, response parsing, OTP errors, refresh coordination, logout cleanup, and profile refresh.
+- [x] Removed a previously exposed global Git `user.password` entry without printing its value.
+
+### Verification
+
+- [x] `dart format lib test` completed.
+- [x] `flutter analyze` passed with no issues.
+- [x] `flutter test --no-pub` passed (17 tests: 13 Phase E foundation, 2 cart, and 2 widget tests).
+
+### Remaining / blocked
+
+- [ ] Locate and verify the separately maintained ERP repository, approved staging service, and published OpenAPI contract.
+- [ ] Complete backend security/privacy review and bind screens to verified API-backed state before removing the non-demo startup gate.
+- [ ] Revoke the exposed GitHub token in GitHub account settings if the removed Git configuration value was a valid token; local removal cannot revoke it.
+
+See [Phase E integration documentation](PHASE_E_ERP_INTEGRATION.md) for the opt-in boundary, proposed endpoints, security notes, and rollout requirements.
+
+## Previous milestone: Phase D demo diagnostic booking
 
 ### Implemented
 

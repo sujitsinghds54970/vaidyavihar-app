@@ -216,4 +216,142 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get illustrativeDemoBranchArt => 'नमूना शाखा का सांकेतिक चित्र';
+
+  @override
+  String get patientWelcomeBack => 'वापस स्वागत है';
+
+  @override
+  String get patientLoginDescription =>
+      'अपने डायग्नोस्टिक प्रदाता द्वारा दिए गए विवरण से साइन इन करें।';
+
+  @override
+  String get patientIdLabel => 'मरीज़ आईडी';
+
+  @override
+  String get passwordLabel => 'पासवर्ड';
+
+  @override
+  String get patientIdRequired => 'अपनी मरीज़ आईडी दर्ज करें।';
+
+  @override
+  String get passwordRequired => 'अपना पासवर्ड दर्ज करें।';
+
+  @override
+  String get showPassword => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get hidePassword => 'पासवर्ड छिपाएँ';
+
+  @override
+  String get signIn => 'साइन इन करें';
+
+  @override
+  String get signInUnavailable =>
+      'साइन इन उपलब्ध नहीं है। बाद में फिर प्रयास करें या डेमो देखें।';
+
+  @override
+  String get liveSignInDisabled =>
+      'स्वीकृत मोबाइल API कॉन्फ़िगर होने तक लाइव साइन इन बंद है। डेमो मोड में कोई विवरण नहीं भेजा जाता।';
+
+  @override
+  String get previewSamplePatientApp => 'नमूना मरीज़ ऐप देखें';
+
+  @override
+  String get exploreAsGuest => 'अतिथि के रूप में देखें';
+
+  @override
+  String get verifyMobileNumber => 'मोबाइल नंबर सत्यापित करें';
+
+  @override
+  String get guestDemoExplanation =>
+      'अतिथि डेमो के लिए फ़ोन नंबर की आवश्यकता नहीं है। OTP नहीं भेजा या सत्यापित किया जाता।';
+
+  @override
+  String get guestOtpExplanation =>
+      'इस मोबाइल नंबर को सत्यापित करने के लिए एक बार उपयोग होने वाला कोड भेजा जाएगा।';
+
+  @override
+  String get continueToGuestDemo => 'अतिथि डेमो जारी रखें';
+
+  @override
+  String get guestDemoPrivacy =>
+      'अतिथि डेमो पहचान सत्यापित नहीं करता और मरीज़ की रिपोर्ट का इतिहास नहीं दिखाता।';
+
+  @override
+  String get mobileNumberLabel => 'मोबाइल नंबर';
+
+  @override
+  String get validMobileNumber => '10 अंकों का सही मोबाइल नंबर दर्ज करें।';
+
+  @override
+  String get sendVerificationCode => 'सत्यापन कोड भेजें';
+
+  @override
+  String get otpRequestFailed =>
+      'सत्यापन कोड का अनुरोध नहीं हो सका। बाद में फिर प्रयास करें।';
+
+  @override
+  String get verificationCodeLabel => '6 अंकों का सत्यापन कोड';
+
+  @override
+  String otpExpiresAt(String time) {
+    return 'कोड $time बजे समाप्त होगा।';
+  }
+
+  @override
+  String get codeExpired => 'यह कोड समाप्त हो गया है। नया कोड माँगें।';
+
+  @override
+  String get requestCodeFirst => 'पहले सत्यापन कोड माँगें।';
+
+  @override
+  String get validVerificationCode => '6 अंकों का सत्यापन कोड दर्ज करें।';
+
+  @override
+  String get verifyAndContinue => 'सत्यापित करें और जारी रखें';
+
+  @override
+  String get resendVerificationCode => 'सत्यापन कोड फिर भेजें';
+
+  @override
+  String get useDifferentNumber => 'दूसरा नंबर इस्तेमाल करें';
+
+  @override
+  String get otpVerificationFailed =>
+      'सत्यापन कोड की पुष्टि नहीं हो सकी। फिर प्रयास करें।';
+
+  @override
+  String get networkTimeout =>
+      'सेवा से जवाब मिलने में अधिक समय लगा। फिर प्रयास करें।';
+
+  @override
+  String get networkUnavailable => 'सेवा उपलब्ध नहीं है। अपना कनेक्शन जाँचें।';
+
+  @override
+  String get authenticationRequired =>
+      'आपका साइन इन सत्यापित नहीं हो सका। फिर साइन इन करें।';
+
+  @override
+  String get rateLimited =>
+      'बहुत अधिक प्रयास हुए। थोड़ी देर बाद फिर प्रयास करें।';
+
+  @override
+  String get serviceUnavailable =>
+      'सेवा अभी उपलब्ध नहीं है। बाद में फिर प्रयास करें।';
+
+  @override
+  String get invalidRequest => 'जानकारी जाँचकर फिर प्रयास करें।';
+
+  @override
+  String get requestCancelled => 'अनुरोध रद्द कर दिया गया।';
+
+  @override
+  String get requestFailed => 'अनुरोध पूरा नहीं हो सका।';
+
+  @override
+  String get liveModeDisabledTitle => 'लाइव सेवाएँ सक्षम नहीं हैं';
+
+  @override
+  String get liveModeDisabledBody =>
+      'यह बिल्ड नमूना डेटा को लाइव मरीज़ डेटा के रूप में नहीं दिखाएगा। स्वीकृत API अनुबंध और API-आधारित स्क्रीन उपलब्ध होने के बाद ही ऐप सक्षम करें।';
 }

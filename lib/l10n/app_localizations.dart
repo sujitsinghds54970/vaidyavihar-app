@@ -481,6 +481,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Illustrative demo branch artwork'**
   String get illustrativeDemoBranchArt;
+
+  /// No description provided for @patientWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get patientWelcomeBack;
+
+  /// No description provided for @patientLoginDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the credentials issued by your diagnostic provider.'**
+  String get patientLoginDescription;
+
+  /// No description provided for @patientIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient ID'**
+  String get patientIdLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @patientIdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Patient ID.'**
+  String get patientIdRequired;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get passwordRequired;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is unavailable. Try again later or use the demo preview.'**
+  String get signInUnavailable;
+
+  /// No description provided for @liveSignInDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Live sign-in is disabled until an approved mobile API is configured. No credentials are sent in demo mode.'**
+  String get liveSignInDisabled;
+
+  /// No description provided for @previewSamplePatientApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the sample patient app'**
+  String get previewSamplePatientApp;
+
+  /// No description provided for @exploreAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore as a guest'**
+  String get exploreAsGuest;
+
+  /// No description provided for @verifyMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your mobile number'**
+  String get verifyMobileNumber;
+
+  /// No description provided for @guestDemoExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest preview does not require a phone number. No OTP is sent or verified.'**
+  String get guestDemoExplanation;
+
+  /// No description provided for @guestOtpExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a one-time code to verify this mobile number.'**
+  String get guestOtpExplanation;
+
+  /// No description provided for @continueToGuestDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to guest demo'**
+  String get continueToGuestDemo;
+
+  /// No description provided for @guestDemoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest demo access does not verify identity and cannot access patient report history.'**
+  String get guestDemoPrivacy;
+
+  /// No description provided for @mobileNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumberLabel;
+
+  /// No description provided for @validMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 10-digit mobile number.'**
+  String get validMobileNumber;
+
+  /// No description provided for @sendVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification code'**
+  String get sendVerificationCode;
+
+  /// No description provided for @otpRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification code could not be requested. Try again later.'**
+  String get otpRequestFailed;
+
+  /// No description provided for @verificationCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit verification code'**
+  String get verificationCodeLabel;
+
+  /// No description provided for @otpExpiresAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Code expires at {time}.'**
+  String otpExpiresAt(String time);
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Request a new code.'**
+  String get codeExpired;
+
+  /// No description provided for @requestCodeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a verification code first.'**
+  String get requestCodeFirst;
+
+  /// No description provided for @validVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit verification code.'**
+  String get validVerificationCode;
+
+  /// No description provided for @verifyAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get verifyAndContinue;
+
+  /// No description provided for @resendVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend verification code'**
+  String get resendVerificationCode;
+
+  /// No description provided for @useDifferentNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different number'**
+  String get useDifferentNumber;
+
+  /// No description provided for @otpVerificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification code could not be confirmed. Try again.'**
+  String get otpVerificationFailed;
+
+  /// No description provided for @networkTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The service took too long to respond. Try again.'**
+  String get networkTimeout;
+
+  /// No description provided for @networkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is unavailable. Check your connection.'**
+  String get networkUnavailable;
+
+  /// No description provided for @authenticationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in could not be verified. Please sign in again.'**
+  String get authenticationRequired;
+
+  /// No description provided for @rateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment and try again.'**
+  String get rateLimited;
+
+  /// No description provided for @serviceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is temporarily unavailable. Try again later.'**
+  String get serviceUnavailable;
+
+  /// No description provided for @invalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the information and try again.'**
+  String get invalidRequest;
+
+  /// No description provided for @requestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get requestCancelled;
+
+  /// No description provided for @requestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be completed.'**
+  String get requestFailed;
+
+  /// No description provided for @liveModeDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live services are not enabled'**
+  String get liveModeDisabledTitle;
+
+  /// No description provided for @liveModeDisabledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This build will not display sample data as live patient data. Enable the app only after an approved API contract and API-backed screens are available.'**
+  String get liveModeDisabledBody;
 }
 
 class _AppLocalizationsDelegate

@@ -4,12 +4,18 @@ import '../config/app_environment.dart';
 import 'api_client.dart';
 
 final apiClientProvider = Provider<ApiClient>((ref) {
-  final baseUrl = AppEnvironment.apiBaseUrl;
-  if (baseUrl.isEmpty) {
+  final configuration = AppEnvironment.configuration;
+  if (!configuration.liveApiEnabled) {
     throw StateError(
-      'API_BASE_URL is not configured. Live API integration is not enabled.',
+      'Live API access is disabled. Configure an approved mobile API '
+      'contract explicitly before enabling it.',
     );
   }
 
-  return ApiClient(baseUrl: baseUrl);
+  final uri = configuration.requireApiBaseUri();
+  return ApiClient(
+    baseUrl: uri.toString(),
+    allowInsecureLocalhost:
+        configuration.environment == AppEnvironment.development,
+  );
 });

@@ -217,4 +217,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get illustrativeDemoBranchArt => 'Illustrative demo branch artwork';
+
+  @override
+  String get patientWelcomeBack => 'Welcome back';
+
+  @override
+  String get patientLoginDescription =>
+      'Sign in with the credentials issued by your diagnostic provider.';
+
+  @override
+  String get patientIdLabel => 'Patient ID';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get patientIdRequired => 'Enter your Patient ID.';
+
+  @override
+  String get passwordRequired => 'Enter your password.';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signInUnavailable =>
+      'Sign-in is unavailable. Try again later or use the demo preview.';
+
+  @override
+  String get liveSignInDisabled =>
+      'Live sign-in is disabled until an approved mobile API is configured. No credentials are sent in demo mode.';
+
+  @override
+  String get previewSamplePatientApp => 'Preview the sample patient app';
+
+  @override
+  String get exploreAsGuest => 'Explore as a guest';
+
+  @override
+  String get verifyMobileNumber => 'Verify your mobile number';
+
+  @override
+  String get guestDemoExplanation =>
+      'Guest preview does not require a phone number. No OTP is sent or verified.';
+
+  @override
+  String get guestOtpExplanation =>
+      'We will send a one-time code to verify this mobile number.';
+
+  @override
+  String get continueToGuestDemo => 'Continue to guest demo';
+
+  @override
+  String get guestDemoPrivacy =>
+      'Guest demo access does not verify identity and cannot access patient report history.';
+
+  @override
+  String get mobileNumberLabel => 'Mobile number';
+
+  @override
+  String get validMobileNumber => 'Enter a valid 10-digit mobile number.';
+
+  @override
+  String get sendVerificationCode => 'Send verification code';
+
+  @override
+  String get otpRequestFailed =>
+      'The verification code could not be requested. Try again later.';
+
+  @override
+  String get verificationCodeLabel => '6-digit verification code';
+
+  @override
+  String otpExpiresAt(String time) {
+    return 'Code expires at $time.';
+  }
+
+  @override
+  String get codeExpired => 'This code has expired. Request a new code.';
+
+  @override
+  String get requestCodeFirst => 'Request a verification code first.';
+
+  @override
+  String get validVerificationCode => 'Enter the 6-digit verification code.';
+
+  @override
+  String get verifyAndContinue => 'Verify and continue';
+
+  @override
+  String get resendVerificationCode => 'Resend verification code';
+
+  @override
+  String get useDifferentNumber => 'Use a different number';
+
+  @override
+  String get otpVerificationFailed =>
+      'The verification code could not be confirmed. Try again.';
+
+  @override
+  String get networkTimeout =>
+      'The service took too long to respond. Try again.';
+
+  @override
+  String get networkUnavailable =>
+      'The service is unavailable. Check your connection.';
+
+  @override
+  String get authenticationRequired =>
+      'Your sign-in could not be verified. Please sign in again.';
+
+  @override
+  String get rateLimited => 'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get serviceUnavailable =>
+      'The service is temporarily unavailable. Try again later.';
+
+  @override
+  String get invalidRequest => 'Check the information and try again.';
+
+  @override
+  String get requestCancelled => 'The request was cancelled.';
+
+  @override
+  String get requestFailed => 'The request could not be completed.';
+
+  @override
+  String get liveModeDisabledTitle => 'Live services are not enabled';
+
+  @override
+  String get liveModeDisabledBody =>
+      'This build will not display sample data as live patient data. Enable the app only after an approved API contract and API-backed screens are available.';
 }

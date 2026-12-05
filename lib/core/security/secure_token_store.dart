@@ -4,6 +4,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 abstract interface class SecureTokenStore {
   Future<String?> readAccessToken();
   Future<void> writeAccessToken(String token);
+  Future<String?> readRefreshToken();
+  Future<void> writeRefreshToken(String token);
   Future<void> clear();
 }
 
@@ -16,6 +18,7 @@ class PlatformSecureTokenStore implements SecureTokenStore {
     : _storage = storage ?? const FlutterSecureStorage();
 
   static const _accessTokenKey = 'access_token';
+  static const _refreshTokenKey = 'refresh_token';
   final FlutterSecureStorage _storage;
 
   @override
@@ -29,7 +32,20 @@ class PlatformSecureTokenStore implements SecureTokenStore {
   }
 
   @override
-  Future<void> clear() {
-    return _storage.delete(key: _accessTokenKey);
+  Future<String?> readRefreshToken() {
+    return _storage.read(key: _refreshTokenKey);
+  }
+
+  @override
+  Future<void> writeRefreshToken(String token) {
+    return _storage.write(key: _refreshTokenKey, value: token);
+  }
+
+  @override
+  Future<void> clear() async {
+    await Future.wait([
+      _storage.delete(key: _accessTokenKey),
+      _storage.delete(key: _refreshTokenKey),
+    ]);
   }
 }

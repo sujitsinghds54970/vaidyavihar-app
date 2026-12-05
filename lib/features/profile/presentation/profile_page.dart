@@ -3,7 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/locale_provider.dart';
+import '../../../core/config/app_environment.dart';
+import '../../../core/security/secure_token_store.dart';
 import '../../../core/widgets/demo_banner.dart';
+import '../../authentication/data/authentication_providers.dart';
+import '../../authentication/data/demo_access.dart';
 
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
@@ -11,6 +15,7 @@ class ProfilePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
+    final demoAccess = ref.watch(demoAccessProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -89,10 +94,40 @@ class ProfilePage extends ConsumerWidget {
               'Consent controls will be connected to reviewed APIs.',
             ),
           ),
-          TextButton(
-            onPressed: () => context.go('/welcome'),
-            child: const Text('Back to welcome screen'),
-          ),
+          if (demoAccess != DemoAccess.anonymous)
+            OutlinedButton.icon(
+              onPressed: () async {
+                try {
+                  if (AppEnvironment.liveApiEnabled) {
+                    await ref.read(authenticationSessionProvider).signOut();
+                  } else {
+                    await ref.read(secureTokenStoreProvider).clear();
+                  }
+                  ref.read(demoAccessProvider.notifier).signOut();
+                  if (context.mounted) context.go('/welcome');
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Sign-out could not be completed. Local session '
+                          'credentials were cleared.',
+                        ),
+                      ),
+                    );
+                    ref.read(demoAccessProvider.notifier).signOut();
+                    context.go('/welcome');
+                  }
+                }
+              },
+              icon: const Icon(Icons.logout_rounded),
+              label: const Text('Sign out'),
+            )
+          else
+            TextButton(
+              onPressed: () => context.go('/welcome'),
+              child: const Text('Back to welcome screen'),
+            ),
         ],
       ),
     );

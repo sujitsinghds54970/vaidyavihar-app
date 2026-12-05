@@ -1,3 +1,5 @@
+import '../../../core/network/json_contract.dart';
+
 class DiagnosticTest {
   const DiagnosticTest({
     required this.id,
@@ -18,6 +20,19 @@ class DiagnosticTest {
   final int priceRupees;
   final String turnaround;
   final bool isPackage;
+
+  factory DiagnosticTest.fromJson(Map<String, Object?> json) {
+    return DiagnosticTest(
+      id: requireJsonString(json, 'id'),
+      name: requireJsonString(json, 'name'),
+      category: requireJsonString(json, 'category'),
+      description: requireJsonString(json, 'description'),
+      preparation: requireJsonString(json, 'preparation'),
+      priceRupees: requireJsonInt(json, 'priceRupees'),
+      turnaround: requireJsonString(json, 'turnaround'),
+      isPackage: optionalJsonBool(json, 'isPackage'),
+    );
+  }
 }
 
 class DiagnosticBranch {
@@ -34,6 +49,16 @@ class DiagnosticBranch {
   final String addressLabel;
   final String servicesLabel;
   final bool supportsHomeCollection;
+
+  factory DiagnosticBranch.fromJson(Map<String, Object?> json) {
+    return DiagnosticBranch(
+      id: requireJsonString(json, 'id'),
+      name: requireJsonString(json, 'name'),
+      addressLabel: requireJsonString(json, 'addressLabel'),
+      servicesLabel: requireJsonString(json, 'servicesLabel'),
+      supportsHomeCollection: optionalJsonBool(json, 'supportsHomeCollection'),
+    );
+  }
 }
 
 class SampleReport {

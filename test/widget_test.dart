@@ -40,6 +40,14 @@ void main() {
     container.read(localeProvider.notifier).setLanguage('hi');
     await tester.pumpAndSettle();
     expect(find.text('स्वास्थ्य सेवाएँ, अब और आसान।'), findsOneWidget);
+    appRouter.go('/patient-login');
+    await tester.pumpAndSettle();
+    expect(find.text('मरीज़ साइन इन'), findsOneWidget);
+    appRouter.go('/guest-otp');
+    await tester.pumpAndSettle();
+    expect(find.text('अतिथि के रूप में देखें'), findsOneWidget);
+    appRouter.go('/welcome');
+    await tester.pumpAndSettle();
     container.read(localeProvider.notifier).setLanguage('en');
     await tester.pumpAndSettle();
 
@@ -50,20 +58,14 @@ void main() {
     );
     await tester.tap(find.text('Continue as a guest'));
     await tester.pumpAndSettle();
-    expect(find.text('Start with a mobile number'), findsOneWidget);
+    expect(find.text('Explore as a guest'), findsOneWidget);
+    expect(find.textContaining('No OTP is sent or verified.'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.byType(TextField),
+      find.text('Continue to guest demo'),
       240,
       scrollable: activePageScrollable(),
     );
-    expect(find.byType(TextField), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField), '123');
-    await tester.tap(find.text('Simulate OTP verification'));
-    await tester.pumpAndSettle();
-    expect(find.text('Enter a 10-digit demo number.'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), '0000000000');
-    await tester.tap(find.text('Simulate OTP verification'));
+    await tester.tap(find.text('Continue to guest demo'));
     await tester.pumpAndSettle();
 
     container.read(localeProvider.notifier).setLanguage('hi');
