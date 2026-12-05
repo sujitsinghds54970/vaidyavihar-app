@@ -66,6 +66,7 @@ final diagnosticBranchesProvider = Provider<List<DiagnosticBranch>>(
       name: 'North Collection Centre',
       addressLabel: 'Demo location · address not real',
       servicesLabel: 'Sample branch · collection appointments',
+      supportsHomeCollection: true,
     ),
     DiagnosticBranch(
       id: 'south',

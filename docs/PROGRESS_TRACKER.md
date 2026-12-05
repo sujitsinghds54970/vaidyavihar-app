@@ -1,6 +1,24 @@
 # Progress Tracker
 
-## Current milestone: Phase A–C mock patient UI
+## Current milestone: Phase D demo diagnostic booking
+
+### Implemented
+
+- [x] Added a session-scoped, Riverpod-backed multi-service cart with duplicate prevention, removal, itemized totals, and a separate simulated home-collection fee.
+- [x] Connected Explore and Service Details to the cart and booking flow.
+- [x] Added branch-specific demo capabilities, sample date/time selection, and simulated home address/PIN entry.
+- [x] Added a booking review gate, demo-only confirmation, and Activity upcoming/past grouping.
+- [x] Added English and Hindi localization for Phase D cart and booking copy.
+- [x] Added focused cart/pricing tests and expanded the end-to-end small-screen booking test.
+- [x] `flutter analyze` passes with no issues; `flutter test --no-pub` passes (4 tests).
+- [x] Built a fresh Android debug APK at `build/app/outputs/flutter-apk/app-debug.apk` (169,092,657 bytes).
+- [ ] Verify device launch when an authorized Android device is connected.
+
+See [Phase D booking documentation](PHASE_D_BOOKING.md) for the mock/live
+capability boundary, proposed ERP API contracts, security requirements, and
+limitations.
+
+## Previous milestone: Phase A–C mock patient UI
 
 ### Completed
 

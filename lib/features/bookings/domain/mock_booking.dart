@@ -1,3 +1,15 @@
+class MockBookingItem {
+  const MockBookingItem({
+    required this.testId,
+    required this.testName,
+    required this.priceRupees,
+  });
+
+  final String testId;
+  final String testName;
+  final int priceRupees;
+}
+
 class MockBooking {
   const MockBooking({
     required this.id,
@@ -10,6 +22,11 @@ class MockBooking {
     required this.modeLabel,
     required this.priceRupees,
     required this.paymentComplete,
+    this.items = const [],
+    this.collectionFeeRupees = 0,
+    this.address,
+    this.pincode,
+    this.appointmentDate,
     this.isSample = false,
     this.isGuestBooking = false,
   });
@@ -24,8 +41,19 @@ class MockBooking {
   final String modeLabel;
   final int priceRupees;
   final bool paymentComplete;
+  final List<MockBookingItem> items;
+  final int collectionFeeRupees;
+  final String? address;
+  final String? pincode;
+  final DateTime? appointmentDate;
   final bool isSample;
   final bool isGuestBooking;
+
+  int get totalRupees =>
+      (items.isEmpty
+          ? priceRupees
+          : items.fold(0, (total, item) => total + item.priceRupees)) +
+      collectionFeeRupees;
 
   MockBooking copyWith({bool? paymentComplete}) {
     return MockBooking(
@@ -39,6 +67,11 @@ class MockBooking {
       modeLabel: modeLabel,
       priceRupees: priceRupees,
       paymentComplete: paymentComplete ?? this.paymentComplete,
+      items: items,
+      collectionFeeRupees: collectionFeeRupees,
+      address: address,
+      pincode: pincode,
+      appointmentDate: appointmentDate,
       isSample: isSample,
       isGuestBooking: isGuestBooking,
     );

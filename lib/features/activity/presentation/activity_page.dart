@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/demo_banner.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../authentication/data/demo_access.dart';
 import '../../bookings/data/mock_booking_repository.dart';
 
@@ -12,11 +13,27 @@ class ActivityPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
     final bookings = ref.watch(mockBookingsProvider);
     final access = ref.watch(demoAccessProvider);
     final visibleBookings = access == DemoAccess.guestPreview
         ? bookings.where((booking) => booking.isGuestBooking).toList()
         : bookings;
+    final today = DateUtils.dateOnly(DateTime.now());
+    final upcoming = visibleBookings
+        .where(
+          (booking) =>
+              booking.appointmentDate == null ||
+              !DateUtils.dateOnly(booking.appointmentDate!).isBefore(today),
+        )
+        .toList();
+    final past = visibleBookings
+        .where(
+          (booking) =>
+              booking.appointmentDate != null &&
+              DateUtils.dateOnly(booking.appointmentDate!).isBefore(today),
+        )
+        .toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Activity')),
@@ -31,7 +48,21 @@ class ActivityPage extends ConsumerWidget {
                 ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
-          if (visibleBookings.isEmpty)
+          if (visibleBookings.isNotEmpty)
+            Wrap(
+              spacing: 8,
+              children: [
+                Chip(
+                  avatar: const Icon(Icons.upcoming_outlined, size: 18),
+                  label: Text('${strings.upcoming} · ${upcoming.length}'),
+                ),
+                Chip(
+                  avatar: const Icon(Icons.history_rounded, size: 18),
+                  label: Text('${strings.past} · ${past.length}'),
+                ),
+              ],
+            ),
+          if (upcoming.isEmpty && past.isEmpty)
             const Card(
               child: ListTile(
                 leading: Icon(Icons.event_busy_outlined),
@@ -41,7 +72,7 @@ class ActivityPage extends ConsumerWidget {
                 ),
               ),
             ),
-          for (final booking in visibleBookings)
+          for (final booking in [...upcoming, ...past])
             Card(
               child: ListTile(
                 onTap: () => context.push('/appointment/${booking.id}'),
@@ -53,7 +84,8 @@ class ActivityPage extends ConsumerWidget {
                 subtitle: Text(
                   '${booking.dateLabel} · ${booking.timeLabel}\n'
                   '${booking.branchName}\n'
-                  '${booking.paymentComplete ? "Paid" : "Payment pending"} · sample',
+                  '${strings.serviceCount(booking.items.isEmpty ? 1 : booking.items.length)} · '
+                  '${booking.modeLabel} · ${strings.demoOnlyStatus}',
                 ),
                 isThreeLine: true,
                 trailing: const Icon(Icons.chevron_right_rounded),

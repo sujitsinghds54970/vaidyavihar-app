@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vaidyavihar_app/app/app_router.dart';
 import 'package:vaidyavihar_app/app/app.dart';
 import 'package:vaidyavihar_app/core/localization/locale_provider.dart';
+import 'package:vaidyavihar_app/features/bookings/presentation/booking_page.dart';
 import 'package:vaidyavihar_app/features/home/presentation/home_page.dart';
 
 void main() {
@@ -24,6 +25,10 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
+    Finder scrollableFor(Type pageType) => find.descendant(
+      of: find.byType(pageType),
+      matching: find.byType(Scrollable),
+    );
     await tester.pumpWidget(const ProviderScope(child: VaidyaViharApp()));
     await tester.pumpAndSettle();
 
@@ -104,6 +109,13 @@ void main() {
     await tester.tap(find.text('Choose date and time'));
     await tester.pumpAndSettle();
 
+    final bookingBranchDropdown = find.byType(DropdownButtonFormField<String>);
+    await tester.ensureVisible(bookingBranchDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(bookingBranchDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('North Collection Centre').last);
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Home collection'),
       240,
@@ -111,37 +123,52 @@ void main() {
     );
     await tester.tap(find.text('Home collection'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('booking-address')), findsOneWidget);
+    expect(find.byKey(const ValueKey('booking-pincode')), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('11:00 AM'),
+      find.byKey(const ValueKey('booking-address')),
       240,
-      scrollable: activePageScrollable(),
+      scrollable: scrollableFor(BookingPage).first,
     );
+    await tester.enterText(
+      find.byKey(const ValueKey('booking-address')),
+      'Demo Street',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('booking-pincode')),
+      '110001',
+    );
+    await tester.ensureVisible(find.text('11:00 AM'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('11:00 AM'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('Review booking · ₹450'),
+      find.text('Continue to review'),
       240,
-      scrollable: activePageScrollable(),
+      scrollable: scrollableFor(BookingPage).first,
     );
-    await tester.tap(find.text('Review booking · ₹450'));
+    await tester.tap(find.text('Continue to review'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your sample booking is ready'), findsOneWidget);
-    final bookingScrollable = find
-        .ancestor(
-          of: find.text('Your sample booking is ready'),
-          matching: find.byType(Scrollable),
-        )
-        .first;
-    await tester.drag(bookingScrollable, const Offset(0, -1000));
+    expect(find.text('Review your demo booking'), findsOneWidget);
+    expect(find.text('Demo Street, 110001'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Prepare demo booking'),
+      240,
+      scrollable: scrollableFor(BookingReviewPage).first,
+    );
+    await tester.tap(find.text('Prepare demo booking'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Simulate payment · ₹450'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('View activity'));
+    expect(find.text('Demo booking prepared'), findsNWidgets(2));
+    expect(
+      find.text('This is not a real appointment. No booking was created.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Bookings'));
     await tester.pumpAndSettle();
 
     expect(find.text('Complete Blood Count'), findsOneWidget);
-    expect(find.textContaining('Paid · sample'), findsOneWidget);
+    expect(find.textContaining('Demo only'), findsOneWidget);
     final notificationButton = find.byTooltip('Notifications');
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
@@ -234,7 +261,7 @@ void main() {
       expect(find.text('Choose date and time'), findsOneWidget);
       await tester.tap(find.text('Choose date and time'));
       await tester.pumpAndSettle();
-      expect(find.text('Sample branch'), findsOneWidget);
+      expect(find.text('Choose a sample branch'), findsOneWidget);
 
       appRouter.go('/explore?category=Packages');
       await tester.pumpAndSettle();

@@ -169,6 +169,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo experience · sample data only. No real booking, payment, phone verification, or medical record access occurs.'**
   String get demoNotice;
+
+  /// No description provided for @bookingCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cart'**
+  String get bookingCart;
+
+  /// No description provided for @cartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get cartEmpty;
+
+  /// No description provided for @cartEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sample diagnostic service to start a demo booking.'**
+  String get cartEmptyHint;
+
+  /// No description provided for @continueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore services'**
+  String get continueShopping;
+
+  /// No description provided for @removeFromCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeFromCart;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get addToCart;
+
+  /// No description provided for @bookNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get bookNow;
+
+  /// No description provided for @selectedServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected services'**
+  String get selectedServices;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @collectionFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection fee · sample'**
+  String get collectionFee;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total · sample'**
+  String get total;
+
+  /// No description provided for @continueToSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose branch and time'**
+  String get continueToSchedule;
+
+  /// No description provided for @chooseBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sample branch'**
+  String get chooseBranch;
+
+  /// No description provided for @collectionMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection mode'**
+  String get collectionMode;
+
+  /// No description provided for @atCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'At centre'**
+  String get atCentre;
+
+  /// No description provided for @homeCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Home collection'**
+  String get homeCollection;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get chooseDate;
+
+  /// No description provided for @availableSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample time slots'**
+  String get availableSlots;
+
+  /// No description provided for @slotUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get slotUnavailable;
+
+  /// No description provided for @addressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get addressLine;
+
+  /// No description provided for @pincode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get pincode;
+
+  /// No description provided for @serviceabilitySimulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Serviceability is simulated for this demo.'**
+  String get serviceabilitySimulated;
+
+  /// No description provided for @continueToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to review'**
+  String get continueToReview;
+
+  /// No description provided for @bookingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your demo booking'**
+  String get bookingReview;
+
+  /// No description provided for @reviewDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Review only · nothing is reserved or sent to a diagnostic centre.'**
+  String get reviewDisclosure;
+
+  /// No description provided for @confirmDemoBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare demo booking'**
+  String get confirmDemoBooking;
+
+  /// No description provided for @demoBookingPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo booking prepared'**
+  String get demoBookingPrepared;
+
+  /// No description provided for @demoBookingReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo reference'**
+  String get demoBookingReference;
+
+  /// No description provided for @notARealAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a real appointment. No booking was created.'**
+  String get notARealAppointment;
+
+  /// No description provided for @demoIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo identity · not authenticated'**
+  String get demoIdentity;
+
+  /// No description provided for @editBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit booking'**
+  String get editBooking;
+
+  /// No description provided for @branch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get branch;
+
+  /// No description provided for @dateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get dateAndTime;
+
+  /// No description provided for @collectionAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection address'**
+  String get collectionAddress;
+
+  /// No description provided for @addressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a demo collection address.'**
+  String get addressRequired;
+
+  /// No description provided for @pincodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 6-digit demo PIN code.'**
+  String get pincodeInvalid;
+
+  /// No description provided for @addServiceFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one service to continue.'**
+  String get addServiceFirst;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get upcoming;
+
+  /// No description provided for @past.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get past;
+
+  /// No description provided for @demoOnlyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only · no appointment created'**
+  String get demoOnlyStatus;
+
+  /// No description provided for @serviceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 service} other{{count} services}}'**
+  String serviceCount(int count);
+
+  /// No description provided for @homeCollectionUnavailableAtBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Home collection is not enabled for this sample branch. Choose North Collection Centre to try the simulated flow.'**
+  String get homeCollectionUnavailableAtBranch;
+
+  /// No description provided for @demoBookingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This demo booking is unavailable.'**
+  String get demoBookingUnavailable;
+
+  /// No description provided for @reschedulingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduling is not available in this demo.'**
+  String get reschedulingUnavailable;
+
+  /// No description provided for @rescheduleCancelNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'No real appointment was created, so it cannot be rescheduled or cancelled.'**
+  String get rescheduleCancelNotice;
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get reference;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get collection;
+
+  /// No description provided for @demoTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo total'**
+  String get demoTotal;
+
+  /// No description provided for @illustrativeDemoBranchArt.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative demo branch artwork'**
+  String get illustrativeDemoBranchArt;
 }
 
 class _AppLocalizationsDelegate

@@ -84,9 +84,17 @@ final GoRouter appRouter = GoRouter(
           TestDetailsPage(testId: state.pathParameters['testId'] ?? ''),
     ),
     GoRoute(
+      path: '/booking-cart',
+      builder: (context, state) => const BookingCartPage(),
+    ),
+    GoRoute(
       path: '/booking/:testId',
       builder: (context, state) =>
           BookingPage(testId: state.pathParameters['testId'] ?? ''),
+    ),
+    GoRoute(
+      path: '/booking-review',
+      builder: (context, state) => const BookingReviewPage(),
     ),
     GoRoute(
       path: '/booking-confirmation/:bookingId',

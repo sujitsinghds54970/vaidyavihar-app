@@ -26,12 +26,14 @@ class DiagnosticBranch {
     required this.name,
     required this.addressLabel,
     required this.servicesLabel,
+    this.supportsHomeCollection = false,
   });
 
   final String id;
   final String name;
   final String addressLabel;
   final String servicesLabel;
+  final bool supportsHomeCollection;
 }
 
 class SampleReport {

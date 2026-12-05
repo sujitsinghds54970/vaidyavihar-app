@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../diagnostics/domain/diagnostic_test.dart';
 import '../domain/mock_booking.dart';
 
 final mockBookingsProvider =
@@ -37,6 +38,11 @@ class MockBookingsController extends Notifier<List<MockBooking>> {
     required String modeLabel,
     required int priceRupees,
     required bool isGuestBooking,
+    required List<DiagnosticTest> services,
+    required int collectionFeeRupees,
+    required DateTime appointmentDate,
+    String? address,
+    String? pincode,
   }) {
     final bookingId = 'demo-booking-${state.length + 1}';
     state = [
@@ -51,6 +57,18 @@ class MockBookingsController extends Notifier<List<MockBooking>> {
         modeLabel: modeLabel,
         priceRupees: priceRupees,
         paymentComplete: false,
+        items: [
+          for (final service in services)
+            MockBookingItem(
+              testId: service.id,
+              testName: service.name,
+              priceRupees: service.priceRupees,
+            ),
+        ],
+        collectionFeeRupees: collectionFeeRupees,
+        address: address,
+        pincode: pincode,
+        appointmentDate: appointmentDate,
         isGuestBooking: isGuestBooking,
       ),
       ...state,

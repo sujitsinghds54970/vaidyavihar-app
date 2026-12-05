@@ -16,6 +16,11 @@ These are illustrative placeholders, not photographs of real providers,
 facilities, or procedures. They are drawn locally at the displayed size and
 do not require image downloads, loading states, or an image cache.
 
+The Phase D booking flow reuses the project-authored lab illustration as a
+generic sample-branch thumbnail. It does not represent a real branch or facility.
+No new third-party imagery was added because commercial usage terms and
+attribution could not be verified for a specific image during this change.
+
 Before adding photography for laboratory care, blood collection, X-ray, CT,
 MRI, ultrasound, ECG, health packages, home collection, professionals,
 patients, preventive care, family care, or telemedicine, verify usage rights and

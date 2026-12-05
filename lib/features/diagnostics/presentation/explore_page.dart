@@ -8,6 +8,8 @@ import '../../../core/widgets/care_artwork.dart';
 import '../../../core/widgets/demo_banner.dart';
 import '../../../core/widgets/section_heading.dart';
 import '../../../core/widgets/service_card.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../bookings/domain/booking_cart.dart';
 import '../data/mock_diagnostics.dart';
 import '../domain/diagnostic_test.dart';
 
@@ -61,6 +63,7 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
     final tests = ref.watch(diagnosticTestsProvider);
     final query = _searchController.text.trim().toLowerCase();
     final filteredTests = tests.where((test) {
@@ -83,6 +86,11 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
       appBar: AppBar(
         title: const Text('Explore'),
         actions: [
+          IconButton(
+            tooltip: strings.bookingCart,
+            onPressed: () => context.push('/booking-cart'),
+            icon: const Icon(Icons.shopping_bag_outlined),
+          ),
           IconButton(
             tooltip: 'Choose a branch',
             onPressed: _chooseBranch,
@@ -276,6 +284,7 @@ class TestDetailsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
     final tests = ref.watch(diagnosticTestsProvider);
     DiagnosticTest? test;
     for (final candidate in tests) {
@@ -403,9 +412,29 @@ class TestDetailsPage extends ConsumerWidget {
       ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 10, 20, 12),
-        child: FilledButton(
-          onPressed: () => context.push('/booking/${test!.id}'),
-          child: const Text('Choose date and time'),
+        child: Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  ref.read(bookingCartProvider.notifier).addService(test!);
+                  context.push('/booking-cart');
+                },
+                icon: const Icon(Icons.add_shopping_cart_rounded),
+                label: Text(strings.addToCart),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton(
+                onPressed: () {
+                  ref.read(bookingCartProvider.notifier).addService(test!);
+                  context.push('/booking/${test.id}');
+                },
+                child: const Text('Choose date and time'),
+              ),
+            ),
+          ],
         ),
       ),
     );
