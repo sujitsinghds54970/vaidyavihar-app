@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "published_revision": 3,
+  "generated_at": "2026-12-20T00:00:00Z",
+  "ttl_seconds": 300,
+  "campaigns": [
+    {
+      "campaign_id": 1,
+      "campaign_key": "CAMP-SYNTHETIC",
+      "revision": 3,
+      "name": "Synthetic preventive health campaign",
+      "objective": "Preventive health education",
+      "start_at": "2026-12-20T00:00:00",
+      "end_at": "2027-01-20T00:00:00",
+      "branch_ids": [1],
+      "tests": [
+        {
+          "test_id": 101,
+          "branch_id": 1,
+          "test_name": "Health Checkup Package",
+          "authoritative_price": 1499.0,
+          "preparation": "Follow branch instructions",
+          "turnaround_hours": 24,
+          "home_collection": true
+        }
+      ],
+      "media": [
+        {
+          "asset_id": 7,
+          "mime_type": "image/png",
+          "url": "/api/files/ceo/advertising/synthetic-banner.png",
+          "alt_text": "Synthetic preventive health campaign"
+        }
+      ],
+      "placements": ["HOME_BANNER", "OPENING_STORY"],
+      "languages": ["English", "Hindi"],
+      "priority": 100,
+      "distribution_percent": 100,
+      "frequency_limit": 3,
+      "cta": {
+        "type": "INTERNAL_ROUTE",
+        "route": "/patient-portal/profile"
+      }
+    }
+  ],
+  "placements": ["HOME_BANNER", "OPENING_STORY"],
+  "kill_switch": false
+}

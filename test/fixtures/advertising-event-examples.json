@@ -1,0 +1,30 @@
+{
+  "impression": {
+    "campaign_id": 1,
+    "event_type": "impression",
+    "dedup_key": "client-event-key-impression-0001",
+    "branch_id": 1,
+    "placement": "HOME_BANNER",
+    "language": "English",
+    "story_item_id": null
+  },
+  "click": {
+    "campaign_id": 1,
+    "event_type": "click",
+    "dedup_key": "client-event-key-click-0001",
+    "branch_id": 1,
+    "placement": "HOME_BANNER",
+    "language": "English",
+    "story_item_id": null
+  },
+  "attribution_request": {
+    "campaign_id": 1,
+    "branch_id": 1,
+    "placement": "HOME_BANNER"
+  },
+  "booking_attribution": {
+    "branch_id": 1,
+    "test_ids": [12],
+    "attribution_token": "returned-opaque-token"
+  }
+}

@@ -31,6 +31,9 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  bloc: ^9.0.0
+  flutter_bloc: ^9.1.1
+  hive: ^2.2.3
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -43,9 +46,16 @@ dependencies:
   intl: ^0.20.3
   flutter_localizations:
     sdk: flutter
+  geolocator: ^14.1.2
+  crypto: ^3.0.8
+  url_launcher: ^6.3.2
+  visibility_detector: ^0.4.0+2
+  printing: ^5.15.1
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -66,6 +76,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/images/reports_hero.jpg
+    - assets/images/home_collection_hero.jpg
 
   # To add assets to your application, add an assets section, like this:
   # assets:
