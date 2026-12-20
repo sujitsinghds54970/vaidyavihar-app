@@ -6,11 +6,12 @@ The advertising feature package and premium home integration are implemented
 and the actual ERP advertising contract is implemented in the dedicated
 repository. An advertising-contract staging APK was built successfully.
 
-Oracle deployment has not yet exposed the dedicated manifest route:
+Oracle deployment now exposes the dedicated manifest route:
 an authenticated synthetic guest request to
-`GET /api/v1/mobile/advertising/manifest` returned HTTP 404. This is a
-deployment gap, not a client contract guess. Public health/configuration/
-branch smoke checks continue to pass.
+`GET /api/v1/mobile/advertising/manifest` returns HTTP 200. A matching
+`If-None-Match` request returns HTTP 304. The currently deployed manifest is
+empty: published revision 0, no placements/campaigns, and kill switch false.
+Public health/configuration/branch smoke checks continue to pass.
 
 No production endpoint, campaign record or advertisement price was guessed.
 
@@ -55,6 +56,11 @@ Additional source-level checks:
 - Advertising test suite: 7/7 passed
 - Actual manifest fixture and event fixture tests: passed
 - Oracle public smoke: health/configuration/branches HTTP 200
+- Full Flutter suite: 123 passed, 10 skipped
+- Matching live manifest ETag: HTTP 304
+- Empty live manifest: HTTP 200, revision 0, zero campaigns
+- Live event with no campaign: HTTP 404
+- Live attribution with no campaign: HTTP 400
 
 The build environment was repaired in the original workspace:
 
@@ -66,15 +72,13 @@ The build environment was repaired in the original workspace:
 - Release resource merge: passed
 - Signed staging APK build: passed
 
-The signed APK was installed on `emulator-5554` and launched successfully.
-Guest access opened a clean Home screen with no advertising placeholder or
-fake promotion. The live Oracle branch catalog and booking screens remained
-available.
+The signed APK was installed on `emulator-5554`.
+The final launch was blocked at the Android emulator level by a temporary
+`Process system isn't responding` dialog. This screenshot is evidence of emulator
+instability, not app startup success or UI acceptance. No app data was cleared.
 
-The complete shared Flutter suite and full build process could not be completed
-because the shared workspace's Flutter/Gradle processes repeatedly stalled
-before test/build output. The manifest merge was verified independently with
-`processReleaseMainManifest`.
+The live manifest is empty, so no campaign, story, ambassador or technology
+screen can be live-verified until a published synthetic campaign is supplied.
 
 ## Not claimed as live verified
 
@@ -89,7 +93,6 @@ published synthetic campaign fixtures:
 - Backend analytics event submission contract
 - Reversible CEO campaign publish window
 - Oracle Android screenshots of the advertising surfaces
-- Live dedicated manifest and synthetic campaign evidence
 
 No campaign price, facility photograph, celebrity endorsement or medical claim
 was invented.
