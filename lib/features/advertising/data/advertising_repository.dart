@@ -317,11 +317,9 @@ class DemoAdvertisingRepository implements AdvertisingRepository {
 
 class DedicatedAdvertisingRepository implements AdvertisingRepository {
   DedicatedAdvertisingRepository({
-    required Dio dio,
-    required SecureTokenStore tokenStore,
-  }) : _dio = dio,
-       _tokenStore = tokenStore,
-       _storage = const FlutterSecureStorage();
+    required this._dio,
+    required this._tokenStore,
+  }) : _storage = const FlutterSecureStorage();
 
   final Dio _dio;
   final SecureTokenStore _tokenStore;
