@@ -7,6 +7,12 @@ import '../../../core/widgets/demo_banner.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../authentication/data/demo_access.dart';
 import '../../../core/config/app_environment.dart';
+import '../../../core/localization/locale_provider.dart';
+import 'language_selection_page.dart';
+
+final _firstLaunchCompleteProvider = FutureProvider<bool>((ref) async {
+  return ref.read(localeProvider.notifier).isFirstLaunchComplete();
+});
 
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
@@ -15,6 +21,10 @@ class WelcomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final strings = AppLocalizations.of(context);
+    final firstLaunch = ref.watch(_firstLaunchCompleteProvider);
+    if (firstLaunch.hasValue && firstLaunch.value == false) {
+      return const LanguageSelectionPage();
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -25,6 +35,14 @@ class WelcomePage extends ConsumerWidget {
               padding: const EdgeInsets.all(24),
               children: [
                 const SizedBox(height: 24),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: () => context.push('/language-selection'),
+                    icon: const Icon(Icons.language_rounded),
+                    label: const Text('Language'),
+                  ),
+                ),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Container(
@@ -81,7 +99,7 @@ class WelcomePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton(
-                  onPressed: () => context.go('/guest-otp'),
+                  onPressed: () => context.go('/guest'),
                   child: Text(strings.continueAsGuest),
                 ),
                 if (AppEnvironment.demoMode)
