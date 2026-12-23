@@ -4,6 +4,22 @@
 
 Every route below is a **proposal**, not a verified ERP endpoint. Namespace proposal: `/api/v1/mobile`. Do not connect the client to production routes until the ERP audit, API review, and staging validation are complete. OpenAPI should become the source of truth after approval.
 
+## Patient portal reports
+
+When the separately gated live reports contract is enabled, patient password
+sign-in obtains a distinct token from `POST /api/patient/login` using
+`mode=password`. The mobile token remains in use for mobile APIs. Report list
+and download requests use only the portal token. Missing or expired portal
+credentials require patient sign-in again; existing sessions must also sign in
+again. Passwords are not stored.
+
+The client accepts only explicitly released, verified reports and PDF bytes from
+the authenticated download endpoint; it does not follow report URLs or
+redirects. The ERP checkout also contains a portal download implementation that
+returns JSON with a URL and list responses without release metadata. These do
+not meet the client contract; Oracle's authenticated response and cross-patient
+404 behavior must be independently verified before enabling live reports.
+
 ## Contract requirements
 
 Every operation must define request/response schemas, validation, authentication, object and branch authorization, error codes, rate limits, audit events, privacy classification, and idempotency/retry behavior. Use stable IDs and UTC timestamps with explicit timezone presentation rules. Avoid returning unnecessary PHI.
